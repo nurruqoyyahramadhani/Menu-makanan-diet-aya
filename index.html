@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aya's Daily Bloom 🌸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soft-pink: #fce4ec;
+            --soft-blue: #e3f2fd;
+            --soft-green: #e8f5e9;
+            --soft-purple: #f3e5f5;
+            --accent-color: #ff8a80;
+            --text-color: #5d4037;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fff9fb;
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeIn 2s;
+        }
+
+        h1 {
+            font-family: 'Caveat', cursive;
+            font-size: 3.5rem;
+            color: var(--accent-color);
+            margin-bottom: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--soft-pink);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px dashed var(--soft-pink);
+            padding-bottom: 10px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            outline: none;
+            font-family: 'Quicksand';
+        }
+
+        button {
+            background-color: var(--soft-pink);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--text-color);
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: var(--soft-blue);
+            margin-bottom: 8px;
+            padding: 12px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideIn 0.5s;
+        }
+
+        .diet-list li { background: var(--soft-green); }
+        .moment-list li { background: var(--soft-purple); }
+
+        .delete-btn {
+            background: none;
+            color: #ff1744;
+            font-size: 0.8rem;
+            padding: 5px;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Aya's Daily Bloom ✨</h1>
+        <p>Stay healthy, stay happy, stay you!</p>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>🥗 Menu Diet Hari Ini</h2>
+            <div class="input-group">
+                <input type="text" id="dietInput" placeholder="Misal: Oatmeal & Buah...">
+                <button onclick="addItem('dietInput', 'dietList')">Add</button>
+            </div>
+            <ul id="dietList" class="diet-list">
+                <li>Sarapan: Telur Rebus 🥚</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>🎀 Rutinitas & Hobi</h2>
+            <div class="input-group">
+                <input type="text" id="habitInput" placeholder="Misal: Yoga jam 7 pagi...">
+                <button onclick="addItem('habitInput', 'habitList')">Add</button>
+            </div>
+            <ul id="habitList">
+                <li>Baca buku 15 menit 📖</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>✨ Momen Spesial</h2>
+            <div class="input-group">
+                <input type="text" id="momentInput" placeholder="Apa yang bikin kamu senyum hari ini?">
+                <button onclick="addItem('momentInput', 'momentList')">Add</button>
+            </div>
+            <ul id="momentList" class="moment-list">
+                <li>Melihat matahari terbenam yang cantik 🌅</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function addItem(inputId, listId) {
+            const input = document.getElementById(inputId);
+            const list = document.getElementById(listId);
+            
+            if (input.value.trim() === "") {
+                alert("Isi dulu ya, Aya! 🌸");
+                return;
+            }
+
+            const li = document.createElement("li");
+            li.innerHTML = `
+                <span>${input.value}</span>
+                <button class="delete-btn" onclick="this.parentElement.remove()">✕</button>
+            `;
+            
+            list.appendChild(li);
+            input.value = "";
+        }
+    </script>
+
+</body>
+</html>
